@@ -12,6 +12,7 @@ minimumReleaseAgeExclude:
   - sass@1.109.0
 overrides:
   body-parser@>=2.0.0 <2.4.0: ^2.4.0
+  css-what@>=2.0.0 <8.1.0: ^8.1.0
   fast-uri@>=3.0.0 <3.1.9: ^3.1.9
   glob@<=14.0.5: ^14.0.6
   nanoid@<3.3.18: ^3.3.18
