@@ -9,7 +9,8 @@ minimumReleaseAgeExclude:
   - qs@6.15.2
   - immutable@5.1.8
   - postcss@8.5.18 || 8.5.23
-  - sass@1.109.0
+  - sass@1.109.0 || 2.1.0
+  - webpack-dev-server@6.4.1
 overrides:
   body-parser@>=2.0.0 <2.4.0: ^2.4.0
   css-what@>=2.0.0 <8.1.0: ^8.1.0

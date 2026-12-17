@@ -38,8 +38,8 @@
     "file-loader": "^6.2.0",
     "mini-css-extract-plugin": "^2.10.2",
     "reset-css": "^5.0.2",
-    "sass": "^1.109.0",
+    "sass": "^2.1.0",
     "sass-loader": "^17.1.1",
-    "webpack-dev-server": "^6.2.1"
+    "webpack-dev-server": "^6.4.1"
   }
 }
