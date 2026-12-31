@@ -1,3 +1,3 @@
 import 'reset-css';
 import '../styles/main.scss';
-console.log('v:0.1.0; d:14.01.26;');
+console.log('v:0.2.0; d:31.12.26;');
