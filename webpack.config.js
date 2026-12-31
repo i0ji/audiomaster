@@ -1,60 +1,38 @@
-const path = require('path')
-const HTMLWebpackPlugin = require('html-webpack-plugin')
-const CopyPlugin = require("copy-webpack-plugin");
-const {CleanWebpackPlugin} = require('clean-webpack-plugin')
-const miniCss = require('mini-css-extract-plugin');
+const path = require('path');
+const { defineConfig } = require('webpack');
 
-module.exports = {
-    entry: './src/js/index.js',
-    output: {
-        filename: "[contenthash].js",
-        path: path.resolve(__dirname, 'dist')
-    },
-    module: {
-        rules: [
-            {
-                test: /\.(s*)css$/,
-                use: [
-                    miniCss.loader,
-                    'css-loader',
-                    'sass-loader',
-                ]
-            },
-            {
-                test: /\.(woff(2)?|ttf|eot|svg)(\?v=\d+\.\d+\.\d+)?$/,
-                use: [
-                    {
-                        loader: 'file-loader',
-                        options: {
-                            name: '[name].[ext]',
-                            outputPath: 'fonts/'
-                        }
-                    }
-                ]
-            }
-        ]
-    },
-    plugins: [
-        new HTMLWebpackPlugin({
-            template: './src/index.html'
-        }),
-        new CopyPlugin({
-            patterns: [
-                {from: 'src/img', to: 'img'},
-                {from: 'src/fonts', to: 'fonts'}
-            ],
-        }),
-        new CleanWebpackPlugin(),
-        new miniCss({
-            filename: 'style.css'
-        })
-    ],
-    devServer: {
-        static: {
-            directory: path.join(__dirname, 'src'),
+module.exports = defineConfig({
+  entry: './src/index.html',
+  output: {
+    filename: '[contenthash].js',
+    htmlFilename: 'index.html',
+    cssFilename: 'style.css',
+    assetModuleFilename: 'assets/[name].[contenthash][ext]',
+    path: path.resolve(__dirname, 'dist'),
+    clean: true,
+    copy: [{ from: 'src/img', to: 'img' }],
+  },
+  experiments: { html: true, css: true },
+  module: {
+    rules: [
+      {
+        test: /\.s[ac]ss$/i,
+        use: ['sass-loader'],
+        type: 'css/auto',
+      },
+      {
+        test: /\.(woff2?|ttf|eot|svg)$/i,
+        type: 'asset/resource',
+        generator: {
+          filename: 'assets/fonts/[name].[contenthash][ext]',
         },
-        open: true,
-        compress: true,
-        port: 9000,
-    },
-}
+      },
+    ],
+  },
+  devServer: {
+    static: { directory: path.join(__dirname, 'src') },
+    open: true,
+    compress: true,
+    port: 9000,
+  },
+});
